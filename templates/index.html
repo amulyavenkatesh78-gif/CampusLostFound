@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost & Found</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <div class="container">
+
+            <h1>Campus Lost & Found</h1>
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <h2>Find what you've lost.</h2>
+
+            <p>
+                Help return what you've found.
+                Connect with students across campus.
+            </p>
+
+            <div class="button-container">
+
+                <a href="/report-lost"
+                   class="btn btn-primary">
+                    Report Lost Item
+                </a>
+
+                <a href="/report-found"
+                   class="btn btn-secondary">
+                    Report Found Item
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recently Reported Items -->
+
+        <section class="recent">
+
+            <h2>Recently Reported Items</h2>
+            <form class="search-form" method="GET" action="/">
+
+             <input
+            type="text"
+            name="search"
+            placeholder="Search by item, category, description or location..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">
+            🔎 Search
+        </button>
+
+</form>
+
+            <div class="items">
+
+                {% if items %}
+
+                    {% for item in items %}
+
+                        <div class="item-card">
+
+                            <h3>
+                                {{ item["item_name"] }}
+                            </h3>
+
+                            <p>
+                                <strong>Category:</strong>
+                                {{ item["category"] }}
+                            </p>
+
+                            <p>
+                                <strong>Description:</strong>
+                                {{ item["description"] }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ item["location"] }}
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ item["date_lost"] }}
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+                                {{ item["status"] }}
+                            </p>
+                            
+                            {% if item["status"] != "Returned" %}
+
+    <form
+        action="/mark-returned/{{ item['id'] }}"
+        method="POST"
+    >
+
+        <button
+            type="submit"
+            class="return-btn"
+        >
+            ✅ Mark as Returned
+        </button>
+
+    </form>
+
+{% endif %}
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="item-card">
+
+                        <p>
+                            No items have been reported yet.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

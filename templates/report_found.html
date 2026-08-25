@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Found Item</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Campus Lost & Found
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/report-lost">Report Lost</a>
+            <a href="/report-found">Report Found</a>
+        </div>
+
+    </nav>
+
+
+    <section class="form-section">
+
+        <h1>Report a Found Item</h1>
+
+        <p>
+            Help reunite this item with its owner.
+        </p>
+
+
+        <form action="/report-found" method="POST">
+
+            <label for="item_name">
+                Item Name
+            </label>
+
+            <input
+                type="text"
+                id="item_name"
+                name="item_name"
+                placeholder="Example: Black Wallet"
+                required
+            >
+
+
+            <label for="category">
+                Category
+            </label>
+
+            <select
+                id="category"
+                name="category"
+                required
+            >
+
+                <option value="">
+                    Select a category
+                </option>
+
+                <option value="Electronics">
+                    Electronics
+                </option>
+
+                <option value="Accessories">
+                    Accessories
+                </option>
+
+                <option value="Documents">
+                    Documents
+                </option>
+
+                <option value="Clothing">
+                    Clothing
+                </option>
+
+                <option value="Books">
+                    Books
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe the item..."
+                rows="4"
+                required
+            ></textarea>
+
+
+            <label for="location">
+                Found Location
+            </label>
+
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Example: Library"
+                required
+            >
+
+
+            <label for="date_found">
+                Date Found
+            </label>
+
+            <input
+                type="date"
+                id="date_found"
+                name="date_found"
+                required
+            >
+
+
+            <label for="contact">
+                Contact Information
+            </label>
+
+            <input
+                type="text"
+                id="contact"
+                name="contact"
+                placeholder="Email or phone number"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="btn btn-secondary"
+            >
+                Submit Found Item
+            </button>
+
+        </form>
+
+    </section>
+
+</body>
+
+</html>
